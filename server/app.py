@@ -10,7 +10,7 @@ import urllib.request
 import webbrowser
 
 from .config import LANGS, MAX_CHARS, WEB_DIR, api_key, model_name
-from .limits import RATE_LIMIT, rate_ok
+from .limits import RATE_LIMIT, WIKI_RATE_LIMIT, rate_ok
 from .nim import call_align, call_nvidia
 from .wiki import wikipedia_summary, wiktionary_lookup
 
@@ -42,6 +42,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").split(":")[0]
         return self.server.lan or host in ("localhost", "127.0.0.1", "[::1]")
 
+    def client_ip(self):
+        """호출 제한에 쓰는 IP. 공개 배포(api/index.py)는 프록시 뒤라 이 메서드를 덮어쓴다."""
+        return self.client_address[0]
+
     def send_json(self, code, obj):
         data = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
@@ -58,6 +62,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path == "/api/status":
             return self.send_json(200, {"nvidia": bool(api_key()), "model": model_name()})
         if path in ("/api/wiktionary", "/api/wikipedia"):
+            if not rate_ok("wiki:" + self.client_ip(), WIKI_RATE_LIMIT):
+                return self.send_json(429, {"error": "너무 자주 조회했어요. 잠시 후 다시 시도해 주세요."})
             qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             g = lambda k: (qs.get(k) or [""])[0]
             try:
@@ -84,7 +90,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if not self.host_ok():
             return self.send_json(403, {"error": "허용되지 않은 Host"})
         route = self.path.split("?")[0]
-        if route in ("/api/lookup", "/api/align") and not rate_ok(self.client_address[0]):
+        if route in ("/api/lookup", "/api/align") and not rate_ok(self.client_ip()):
             return self.send_json(429, {"error": "너무 자주 조회했어요. 잠시 후 다시 시도해 주세요. (1분에 %d회까지)" % RATE_LIMIT})
         if route == "/api/align":
             return self.handle_align()

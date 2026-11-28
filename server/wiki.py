@@ -14,7 +14,7 @@ from .config import LANG_NAME
 # ---------------------------------------------------------------
 # Wiktionary / Wikipedia (키 불필요, 읽기 전용). 브라우저가 아니라 서버가 호출한다.
 # ---------------------------------------------------------------
-WIKI_UA = "OneTryEsEn/1.0 (local language-learning tool)"
+WIKI_UA = "OneTryEsEn/1.0 (language-learning demo; https://github.com/sikomar00/OneTryEsEn)"
 
 
 _cache = {}

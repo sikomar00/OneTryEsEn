@@ -45,7 +45,16 @@ FALLBACK_MODELS = [
 ]
 
 
-PER_MODEL_TIMEOUT = 30
+def _timeout_from_env(default=30):
+    """공개 배포에서는 함수 시간 한도에 맞춰 NVIDIA_TIMEOUT(초)으로 줄인다. 이상한 값이면 기본값."""
+    try:
+        v = int(os.environ.get("NVIDIA_TIMEOUT", "").strip() or default)
+    except ValueError:
+        return default
+    return v if 5 <= v <= 60 else default
+
+
+PER_MODEL_TIMEOUT = _timeout_from_env()
 
 
 def model_candidates():

@@ -101,6 +101,14 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(codes[:limits.RATE_LIMIT], [200] * limits.RATE_LIMIT)
         self.assertEqual(codes[-1], 429)
 
+    def test_wiki_routes_are_rate_limited_separately(self):
+        with mock.patch("server.app.wikipedia_summary", return_value={}):
+            codes = [self.request("GET", "/api/wikipedia?title=Casa")[0] for _ in range(limits.WIKI_RATE_LIMIT + 1)]
+            self.assertEqual(codes[:limits.WIKI_RATE_LIMIT], [200] * limits.WIKI_RATE_LIMIT)
+            self.assertEqual(codes[-1], 429)
+        with mock.patch("server.app.call_nvidia", return_value={}):   # 위키를 다 써도 조회 한도는 따로다
+            self.assertEqual(self.request("POST", "/api/lookup", {"text": "x"})[0], 200)
+
     def test_unknown_routes(self):
         self.assertEqual(self.request("POST", "/api/nope", {})[0], 404)
         self.assertEqual(self.request("GET", "/api/nope")[0], 404)
