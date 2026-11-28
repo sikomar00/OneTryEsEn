@@ -38,10 +38,11 @@ def api_key():
 
 # 2026-10-07 실측: 모델 목록(/v1/models)에 있어도 서비스되지 않거나(404) 응답이 없는(gemma-4 등) 모델이 있다.
 # nemotron-3-super 는 ~5초, 나머지는 무료 티어 대기열로 50초 이상 걸릴 수 있어 후순위.
+# 2026-11-28: 위 세 모델(nemotron-3-super-120b, gpt-oss-20b, deepseek-v4.1-flash)이 목록에서 사라져 404가 나서 교체했다.
 FALLBACK_MODELS = [
-    "nvidia/nemotron-3-super-120b-a12b",
-    "openai/gpt-oss-20b",
-    "deepseek-ai/deepseek-v4.1-flash",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "z-ai/glm-5.3-flash",
 ]
 
 
