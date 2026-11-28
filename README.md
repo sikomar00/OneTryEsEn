@@ -59,7 +59,7 @@ python serve.py             # Windows 에서 안 되면: py serve.py
 
 - **키가 없어도** 실행은 됩니다. 이때는 MyMemory 번역으로 대체되며, 문장 대응·예문 같은 기능은 제한됩니다.
 - 현재 제공 중인 모델 목록: `python serve.py --list-models`
-- 모델 지정: `.env`에 `NVIDIA_MODEL=...` (기본 `nvidia/nemotron-3-super-120b-a12b`, 실패하면 후보 모델로 자동 전환)
+- 모델 지정: `.env`에 `NVIDIA_MODEL=...` (기본 `nvidia/nemotron-3.5-super-vl-120b-a12b`, 실패하면 후보 모델로 자동 전환)
 
 ### 같은 와이파이의 다른 사람과 공유
 
@@ -85,7 +85,7 @@ Windows 방화벽에서 Python 허용이 필요하고, 학교·학원 같은 공
 
 | 구분 | 용도 | 키 |
 |---|---|---|
-| **NVIDIA NIM** (`nemotron-3-super-120b-a12b` → `gpt-oss-20b` → `deepseek-v4.1-flash` 순 폴백) | 번역·언어 감지·예문·문장 대응 | 필요 |
+| **NVIDIA NIM** (`nemotron-3.5-super-vl-120b-a12b` → `nemotron-3.5-lightning-30b-a3b` → `glm-5.3-flash` 순 폴백) | 번역·언어 감지·예문·문장 대응 | 필요 |
 | MyMemory | 키가 없을 때의 대체 번역 | 불필요 |
 | Wiktionary REST | 단어 정의, 번역 대조 | 불필요 |
 | Wikipedia REST | 명사 요약·이미지 | 불필요 |
