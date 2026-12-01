@@ -59,6 +59,7 @@ python serve.py             # Windows 에서 안 되면: py serve.py
 
 - **키가 없어도** 실행은 됩니다. 이때는 MyMemory 번역으로 대체되며, 문장 대응·예문 같은 기능은 제한됩니다.
 - 현재 제공 중인 모델 목록: `python serve.py --list-models`
+- 무료 모델은 예고 없이 사라질 수 있어(2026-11-28에 세 개가 한꺼번에 사라짐), 매일 09:00(KST) GitHub Actions가 쓰는 모델이 아직 목록에 있는지 확인합니다(`.github/workflows/model-check.yml`). 사라진 모델이 있으면 작업이 실패해 알림 메일이 옵니다. 직접 확인: `python -m scripts.check_models`
 - 모델 지정: `.env`에 `NVIDIA_MODEL=...` (기본 `nvidia/nemotron-3.5-super-vl-120b-a12b`, 실패하면 후보 모델로 자동 전환)
 
 ### 같은 와이파이의 다른 사람과 공유
